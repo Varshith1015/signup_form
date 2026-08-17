@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A user-friendly signup form for creating new accounts with email verification and password security.">
+    <title>Signup form</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%234CAF50'>✓</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="signup_container">
+        <h1>Signup Form</h1>
+
+        <!-- Submission is handled by script.js, which calls preventDefault() -->
+        <form id="signup_form">
+
+            <!-- Full name: validated in JS for min length of 2 characters -->
+            <div class="form-group">
+                <input type="text" id="fullName" name="fullName" placeholder="Full Name" required>
+                <!-- Error text for this field is injected here by script.js -->
+                <span class="error" id="nameerror"></span>
+            </div>
+
+            <!-- Email: type="email" gives basic browser checking, JS adds a regex check -->
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="Enter mail" required>
+                <span class="error" id="emailerror"></span>
+            </div>
+
+            <!-- Password: minlength is a browser hint; JS also enforces upper/lower/number -->
+            <div class="form-group">
+                <input type="password" id="password" name="password" placeholder="password" minlength=8 required>
+                <span class="error" id="passwordError"></span>
+            </div>
+
+            <!-- Confirm password: JS checks this matches the password field above -->
+            <div class="form-group">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" minlength=8 required/>
+                <span class="error" id="confirmPasswordError"></span>
+            </div>
+
+            <!-- Date of birth: no error span, so invalid state is shown only by the red underline -->
+            <div class="form-group">
+                <input type="date" id="date" name="date" required/>
+            </div>
+
+            <!-- Role: radio group, so both inputs share name="role" and only one can be picked -->
+            <div class="role-group">
+                <label>
+                    <input type="radio" name="role" value="student" required/>
+                    Student
+                </label>
+
+                <label>
+                    <input type="radio" name="role" value="employee" required/>
+                    Employee
+                </label>
+            </div>
+
+            <!-- Terms checkbox: must be checked before the form is treated as valid -->
+            <div class="terms">
+                <label>
+                    <input type="checkbox" id="terms" required />
+                    I agree to all the Terms and conditions
+                </label>
+            </div>
+
+            <!-- Form-level message: success text, or errors for the role / terms fields -->
+            <p id="formMessage"></p>
+
+            <button type="submit">Signup</button>
+
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

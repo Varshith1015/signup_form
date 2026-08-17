@@ -1,0 +1,168 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 5px;
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.signup_container {
+    width: 100%;
+    max-width: 668px;
+    min-height: 404px;
+    padding: 0;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="date"] {
+    width: 100%;
+    height: 42px;
+
+    background-color: transparent;
+    color: white;
+
+    border: none;
+    border-bottom: 1px solid #555;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+input:focus {
+    border-bottom: 1px solid #00aaff;
+}
+
+
+.role-group {
+
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 30px;
+
+}
+
+.role-group label {
+    color: #aaa;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.role-group input {
+    cursor: pointer;
+}
+
+
+.terms {
+    min-height: 56px;
+
+    display: flex;
+    align-items: center;
+}
+
+.terms label {
+    color: #aaa;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.terms input {
+    cursor: pointer;
+}
+
+
+.error {
+    display: block;
+
+    color: #ff4d4d;
+
+    font-size: 12px;
+
+    margin-top: 3px;
+}
+
+#formMessage {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+button {
+    width: 123px;
+    height: 34px;
+
+    background-color: white;
+    color: #333;
+
+    border: none;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ddd;
+}
+
+button:focus {
+    outline: 2px solid #00aaff;
+    outline-offset: 2px;
+}
+
+
+.valid {
+    border-bottom: 1px solid #00cc66 !important;
+}
+
+
+.invalid {
+    border-bottom: 1px solid #ff4d4d !important;
+}
+
+@media (max-width: 700px) {
+
+    .signup_container {
+        width: 100%;
+        min-height: 100vh;
+
+        border-right: 2px solid #00aaff;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .role-group {
+        gap: 20px;
+    }
+}
+
+
+
